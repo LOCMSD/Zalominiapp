@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Zalo Mini App
 
 ## Development
@@ -45,3 +46,6 @@
 - [DevTools Documentation](https://mini.zalo.me/docs/dev-tools/)
 - [Ready-made Mini App Templates](https://mini.zalo.me/zaui-templates)
 - [Community Support](https://mini.zalo.me/community)
+=======
+"# Zalominiapp" 
+>>>>>>> 15259462f73805043f08b39a4ce4fa749568e312
