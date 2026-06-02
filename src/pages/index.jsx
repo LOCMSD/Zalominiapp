@@ -1,13 +1,10 @@
 import React, { useState } from "react";
 import { Page, BottomNavigation, Icon, Box, Text, Header } from "zmp-ui";
-import BannerSlider from "../components/BannerSlider"; 
-import AboutSection from "../components/AboutSection";
-import ProcessSection from "../components/ProcessSection"; // 
-import SalesChannelsSection from "../components/SalesChannelsSection";
-import ServicesSection from "../components/ServicesSection";
-import TrainingSection from "../components/TrainingSection";
-import CompanyProfilesSection from "../components/CompanyProfilesSection"; // <-- Import dòng này
+
+// CHỈ CẦN IMPORT ĐÚNG 3 COMPONENT NÀY LÀ ĐỦ
+import HomeTab from "../components/HomeTab"; 
 import ServicesTab from "../components/ServicesTab";
+import TrainingTab from "../components/TrainingTab"; 
 
 const AppLayout = () => {
   const [activeTab, setActiveTab] = useState("home");
@@ -15,7 +12,7 @@ const AppLayout = () => {
   return (
     <Page className="bg-gray-100 flex flex-col h-screen relative">
       
-      {/* HEADER CỐ ĐỊNH (Không có menu, chỉ hiển thị Logo) */}
+      {/* HEADER CỐ ĐỊNH - SẠCH SẼ */}
       <Header
         className="custom-az-header z-50"
         showBackIcon={false}
@@ -30,45 +27,28 @@ const AppLayout = () => {
         }
       />
       <style>{`
-        .custom-az-header { background: linear-gradient(90deg, #f68b1f 0%, #ffb366 100%) !important; }
+        .custom-az-header { background: linear-gradient(90deg, #f68b1f 0%, #ffb366 100%) !important; color: white !important; }
+        .custom-az-header i { color: white !important; }
       `}</style>
 
-      {/* KHU VỰC NỘI DUNG CHÍNH */}
+      {/* KHU VỰC NỘI DUNG CHÍNH (Đã được tinh gọn tối đa) */}
       <Box className="flex-1 overflow-y-auto pb-16">
         
-        {/* TAB TRANG CHỦ */}
-        {activeTab === "home" && (
-          <Box className="flex flex-col">
-            {/* 1. Gọi Banner Slider ra đây */}
-            <BannerSlider />
-            {/* 2. Tìm hiểu về chúng tôi */}
-            <AboutSection />
-            {/* 3. Quy trình thực hiện */}
-            <ProcessSection />
-            {/* 4. Các kênh bán hàng Online */}
-            <SalesChannelsSection />
-            {/* 5. Dịch vụ cung ứng */}
-            <ServicesSection />
-            {/* 6. Đào tạo Marketing Online */}
-            <TrainingSection />
-            {/* 7. Hồ sơ khách hàng tiêu biểu */}
-            <CompanyProfilesSection />
-          </Box>
-        )}
+        {/* TAB TRANG CHỦ (Đã được đóng gói vào HomeTab) */}
+        {activeTab === "home" && <HomeTab />}
 
-        {/* CÁC TAB KHÁC... */}
-        {activeTab === "training" && (<Box className="p-4"><Text bold>Trang Đào Tạo</Text></Box>)}
+        {/* TAB ĐÀO TẠO */}
+        {activeTab === "training" && <TrainingTab />}
         
-        {/* TAB DỊCH VỤ VỪA TẠO */}
-        {activeTab === "services" && (
-          <ServicesTab />
-        )}
+        {/* TAB DỊCH VỤ */}
+        {activeTab === "services" && <ServicesTab />}
 
+        {/* TAB TIN TỨC */}
         {activeTab === "news" && (<Box className="p-4"><Text bold>Trang Tin Tức</Text></Box>)}
       </Box>
 
-      {/* BOTTOM NAVIGATION */}
-      <BottomNavigation fixed activeKey={activeTab} onChange={(key) => setActiveTab(key)} className="z-50">
+      {/* BOTTOM NAVIGATION CHUẨN 4 TAB */}
+      <BottomNavigation fixed activeKey={activeTab} onChange={(key) => setActiveTab(key)} className="z-50 border-t border-gray-200">
         <BottomNavigation.Item key="home" label="Trang chủ" icon={<Icon icon="zi-home" />} activeIcon={<Icon icon="zi-home" className="text-orange-500" />} />
         <BottomNavigation.Item key="training" label="Đào tạo" icon={<Icon icon="zi-group" />} activeIcon={<Icon icon="zi-group" className="text-orange-500" />} />
         <BottomNavigation.Item key="services" label="Dịch vụ" icon={<Icon icon="zi-star" />} activeIcon={<Icon icon="zi-star" className="text-orange-500" />} />
