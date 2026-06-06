@@ -1,0 +1,7 @@
+{
+  "app": {
+    "title": "AZ Media",
+    "statusBar": "transparent",
+    "actionBarHidden": true
+  }
+}
